@@ -1,12 +1,13 @@
-const CACHE_NAME = 'funcional-spartan-shell-v69';
+const CACHE_NAME = 'funcional-spartan-shell-v70';
 const APP_SHELL = [
   '/',
   '/admin/index.html',
   '/admin/admin-reference.css?v=spartan-admin-v68',
   '/aluno/index.html',
   '/cadastro/index.html',
-  '/styles.css?v=spartan-mobile-3col-v62',
-  '/spartan-theme.css?v=spartan-mobile-3col-v62',
+  '/app.js?v=spartan-mobile-3col-v64',
+  '/styles.css?v=spartan-mobile-3col-v64',
+  '/spartan-theme.css?v=spartan-mobile-3col-v64',
   '/aluno/student-portal.css?v=student-portal-v63',
   '/aluno/student-portal-reference.css?v=student-portal-v65',
   '/back-button.js',
