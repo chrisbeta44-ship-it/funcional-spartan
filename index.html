@@ -14,7 +14,55 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/spartan-theme.css?v=spartan-mobile-3col-v63" as="style">
-<link rel="stylesheet" href="/styles.css?v=spartan-mobile-3col-v62"><link rel="stylesheet" href="/spartan-theme.css?v=spartan-mobile-3col-v62">
+<link rel="stylesheet" href="/styles.css?v=spartan-mobile-3col-v63">
+<link rel="stylesheet" href="/spartan-theme.css?v=spartan-mobile-3col-v63">
+<style>
+/* Landing page integration — preserves existing Spartan styles and routes. */
+.fs-landing-hero{position:relative;overflow:hidden;min-height:clamp(390px,58vw,650px);border:1px solid #3c2515;border-radius:22px;background:#080808}
+.fs-landing-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.fs-landing-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.56) 46%,rgba(0,0,0,.08)),linear-gradient(0deg,rgba(0,0,0,.65),transparent 60%)}
+.fs-landing-copy{position:absolute;z-index:1;left:clamp(20px,5vw,64px);bottom:clamp(24px,5vw,56px);max-width:760px}
+.fs-landing-copy h1{font-size:clamp(32px,5.5vw,66px);line-height:.98;font-weight:1000;text-transform:uppercase;margin:12px 0}
+.fs-landing-copy h1 em{font-style:normal;color:#ff7a00}
+.fs-landing-copy p{font-weight:800;letter-spacing:2px;font-size:clamp(10px,1.4vw,14px)}
+.fs-landing-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.fs-landing-actions a{min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;border:1px solid #ff7a00;border-radius:999px;font-weight:900;font-size:13px}
+.fs-landing-actions .primary{background:linear-gradient(100deg,#ff9b00,#ff4b00);color:#fff;box-shadow:0 8px 26px #ff790033}
+.fs-landing-actions .secondary{background:#090909d9;color:#fff}
+.fs-home-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px auto 42px}
+.fs-home-panel{border:1px solid rgba(255,122,0,.55);border-radius:16px;background:#111;padding:18px;display:flex;align-items:center;gap:14px;min-height:100px}
+.fs-home-panel strong{display:block;font-weight:900}.fs-home-panel small{display:block;color:#c4bdb5;font-size:12px;margin-top:5px}
+.fs-home-panel .symbol{font-size:28px;color:#ff9b24}
+.fs-home-panel.whatsapp{border-color:#00c853;background:linear-gradient(120deg,#07361c,#081a10)}
+.fs-landing-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fs-landing-plan{border:1px solid #ff7a00;border-radius:17px;background:linear-gradient(145deg,#1b120c,#090909 70%);padding:23px 18px;text-align:center}
+.fs-landing-plan h3{font-weight:950;margin:12px 0 8px}.fs-landing-plan p{min-height:34px;color:#c5beb7;font-size:12px}
+.fs-landing-plan .price{font-size:28px;color:#ff8a18;font-weight:1000;margin:16px 0 8px}
+.fs-landing-plan .price small{font-size:11px;color:#eee;font-weight:500}
+.fs-landing-plan a{display:flex;justify-content:center;border:1px solid #a65d22;border-radius:999px;padding:11px;font-size:11px;font-weight:900;margin-top:12px}
+.fs-landing-section{padding:28px 0 46px}
+.fs-landing-title{text-align:center;margin:0 0 23px}
+.fs-landing-title small{color:#ffb000;letter-spacing:3px;font-weight:900}
+.fs-landing-title h2{font-size:clamp(24px,3vw,36px);font-weight:1000;text-transform:uppercase;margin:8px 0}
+.fs-landing-title h2 em{font-style:normal;color:#ff7a00}
+.fs-home-about{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center;padding:28px;margin:10px auto 36px;border:1px solid #392311;border-radius:18px;background:linear-gradient(110deg,#15110d,#090909)}
+.fs-home-about h2{color:#ff7a00;font-size:26px;font-weight:1000;margin-bottom:12px}
+.fs-home-about p{color:#d4cec7;line-height:1.7;font-size:14px;margin-bottom:10px}
+.fs-about-mark{min-height:180px;border-radius:14px;background:radial-gradient(circle,#52280e,#15100c 68%);display:grid;place-items:center}
+.fs-about-mark img{width:min(190px,60%);height:auto;object-fit:contain}
+.fs-home-features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fs-home-feature{border:1px solid #ff7a00;background:#17100b;border-radius:14px;padding:17px;text-align:center}
+.fs-home-feature b{color:#ffb000;display:block;margin-bottom:8px;font-size:13px}
+.fs-home-feature p{font-size:12px;color:#d4cec7;line-height:1.55}
+.fs-home-banner{margin:35px 0;padding:35px 20px;text-align:center;border:1px solid #3c2515;border-radius:18px;background:linear-gradient(90deg,#090909e8,#090909a8),url('/assets/spartan-team.webp') center/cover}
+.fs-home-banner h2{font-size:clamp(21px,4vw,38px);font-weight:1000;text-transform:uppercase;color:#ff7a00}
+.fs-home-float-admin{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border:2px solid #ffb000;border-radius:50%;background:#130d08;box-shadow:0 0 24px #ff790055;display:grid;place-items:center;overflow:hidden}
+.fs-home-float-admin img{width:100%;height:100%;object-fit:cover}
+.fs-schedule-row{padding:10px 0;border-top:1px solid #3b2a1a;font-size:12px}
+.fs-schedule-row small{display:block;color:#c6bcb3;margin-top:3px}
+@media(max-width:760px){.fs-landing-hero{min-height:410px;border-radius:14px}.fs-landing-hero img{object-position:56% center}.fs-landing-copy{left:18px;right:18px;bottom:22px}.fs-landing-copy h1{font-size:clamp(30px,8vw,42px)}.fs-home-grid{grid-template-columns:1fr;margin:16px auto 28px}.fs-landing-plans{grid-template-columns:1fr}.fs-landing-plan{padding:20px}.fs-home-about{grid-template-columns:1fr;padding:22px}.fs-about-mark{min-height:120px}.fs-home-features{grid-template-columns:1fr 1fr}.fs-landing-actions a{flex:1 1 180px}}
+@media(max-width:390px){.fs-home-features{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="sp-home">
 <header class="top sp-top" id="top">
@@ -24,10 +72,10 @@
       <span>FUNCIONAL <b>SPARTAN</b></span>
     </a>
     <nav class="sp-guide" aria-label="Navegação principal">
-      <a class="active" href="#inicio"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg></span>Início</a>
-      <a href="#planos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="18" r="1.4" fill="currentColor" stroke="none"/><path d="M10 6h10M10 12h10M10 18h10"/></svg></span>Planos</a>
-      <a href="#horarios"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M7 2v5M17 2v5M3 9h18"/><path d="M9 14c1.8 2 4.2 2 6 0M10 17h4"/></svg></span>Horários</a>
-      <a href="/aluno/index.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22c.5-5 3-8 8-8s7.5 3 8 8"/></svg></span>Aluno</a>
+      <a class="active" href="#inicio"><span>⌂</span>Início</a>
+      <a href="#planos"><span>☷</span>Planos</a>
+      <a href="#horarios"><span>▦</span>Horários</a>
+      <a href="/aluno/index.html"><span>♙</span>Aluno</a>
     </nav>
     <button class="menu-toggle sp-menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -37,74 +85,68 @@
   <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">×</button>
   <a href="#inicio">Início</a>
   <a href="#planos">Planos disponíveis</a>
-  <a href="#horarios">Próxima aula</a>
+  <a href="#horarios">Próximas aulas</a>
   <a href="/cadastro/index.html" class="menu-cta">Fazer cadastro</a>
   <a href="/aluno/index.html" class="menu-student">Área do aluno</a>
-  <a href="https://wa.me/5531987374386?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Funcional%20Spartan." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+  <a href="https://wa.me/5531987374386" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
 </nav>
 
-<main class="sp-poster-home">
-<section class="sp-hero sp-poster-hero" id="inicio">
-  <div class="sp-poster-stage">
-    <img class="sp-poster-characters" src="/assets/spartan-team.webp?v=3" alt="Christian, Kryslei e alunas da equipe Funcional Spartan" fetchpriority="high" decoding="async">
-    <div class="sp-poster-copy">
+<main class="wrap sp-poster-home" id="inicio">
+  <section class="fs-landing-hero">
+    <img src="/assets/spartan-team.webp" alt="Equipe Funcional Spartan treinando" fetchpriority="high">
+    <div class="fs-landing-copy">
+      <small style="color:#ffb000;letter-spacing:3px;font-weight:900">SAÚDE • FORÇA • DISPOSIÇÃO</small>
       <h1>VEM PARA A<br><em>FUNCIONAL SPARTAN</em></h1>
-      <p>SAÚDE <i>•</i> FORÇA <i>•</i> DISPOSIÇÃO <i>•</i> QUALIDADE DE VIDA</p>
+      <p>QUALIDADE DE VIDA · MOVIMENTO · EVOLUÇÃO</p>
+      <div class="fs-landing-actions">
+        <a class="primary" href="/cadastro/index.html">FAZER CADASTRO <span>➜</span></a>
+        <a class="secondary" href="/aluno/index.html">ÁREA DO ALUNO <span>➜</span></a>
+      </div>
     </div>
-  </div>
-  <div class="sp-poster-actions">
-    <a class="sp-poster-button primary" href="/cadastro/index.html"><span class="sp-poster-person"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="13" r="8"/><path d="M4 41c1-10 6-15 15-15s14 5 15 15M38 14v16M30 22h16"/></svg></span><span>FAZER CADASTRO</span><b>➜</b></a>
-    <a class="sp-poster-button secondary" href="/aluno/index.html"><span class="sp-poster-person"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="13" r="8"/><path d="M7 42c1-11 7-16 17-16s16 5 17 16"/></svg></span><span>ÁREA DO ALUNO</span><b>➜</b></a>
-  </div>
-</section>
-<section class="sp-poster-info" id="horarios">
-  <div class="sp-poster-schedule"><span class="sp-poster-calendar"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="4"/><path d="M14 4v10M34 4v10M5 19h38M14 27h5M25 27h5M14 35h5M25 35h5"/></svg></span><div><h2>PRÓXIMA AULA</h2><div id="publicSchedule" class="sp-schedule-list"><div class="schedule-loading">Quarta-feira, às 18h<br><small>Colégio Sagrado Coração de Jesus</small></div></div></div></div>
-  <a class="sp-poster-whatsapp" href="https://chat.whatsapp.com/GPhE4jGfnSQEG7r2KlPQwy?s=cl&p=a&iam=2" target="_blank" rel="noopener"><span class="sp-poster-whatsapp-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4a19 19 0 0 0-16 29L5 43l11-3A19 19 0 1 0 24 4Z"/><path d="M17 15c1-2 3-1 4 1l2 4-2 3c2 4 5 6 8 7l3-3 4 2c2 1 2 3 0 5-2 2-5 2-8 1-8-3-14-9-16-16-1-2 1-4 3-4Z"/></svg></span><strong>ENTRAR NO<br>GRUPO DO<br>WHATSAPP</strong><b>➜</b></a>
-</section>
-<section class="sp-poster-plans" id="planos">
-  <div class="sp-poster-section-title"><span></span><h2>PLANOS DISPONÍVEIS</h2><span></span></div>
-  <div class="sp-plan-grid" id="publicPlans">
-    <article class="sp-plan-card plan-card"><div class="sp-plan-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="15" r="7"/><circle cx="33" cy="15" r="7"/><path d="M3 40c0-8 4-13 12-13s12 5 12 13M21 40c0-8 4-13 12-13s12 5 12 13"/></svg></div><h3>SPARTAN<br>COLABORADOR</h3><p>Funcionários do colégio</p><div class="price">R$ 59,90 <small>/mês</small></div><a href="/cadastro/index.html" class="sp-plan-link">FAZER CADASTRO →</a></article>
-    <article class="sp-plan-card plan-card"><div class="sp-plan-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="13" r="8"/><path d="M7 42c1-11 7-16 17-16s16 5 17 16"/></svg></div><h3>SPARTAN<br>ESSENCIAL</h3><p>Público geral</p><div class="price">R$ 79,99 <small>/mês</small></div><a href="/cadastro/index.html" class="sp-plan-link">FAZER CADASTRO →</a></article>
-    <article class="sp-plan-card sp-trial-card"><div class="sp-plan-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="4"/><path d="M14 4v10M34 4v10M5 19h38M15 29l6 6 13-13"/></svg></div><h3>AULA<br>EXPERIMENTAL</h3><p>Faça sua primeira aula sem compromisso!</p><div class="sp-trial-price">GRÁTIS</div><a href="https://wa.me/5531987374386?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20aula%20experimental%20gratuita." target="_blank" rel="noopener" class="sp-plan-link">AGENDAR AULA →</a></article>
-  </div>
-</section>
+  </section>
 
+  <section class="fs-home-grid" id="horarios">
+    <div class="fs-home-panel">
+      <span class="symbol">▦</span><div><strong>PRÓXIMAS AULAS</strong><small id="publicSchedule">Carregando horários...</small></div>
+    </div>
+    <a class="fs-home-panel whatsapp" href="https://chat.whatsapp.com/GPhE4jGfnSQEG7r2KlPQwy?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
+      <span class="symbol">◉</span><div><strong>GRUPO DO WHATSAPP</strong><small>Entre na comunidade Funcional Spartan</small></div><b>➜</b>
+    </a>
+  </section>
+
+  <section class="fs-landing-section" id="planos">
+    <div class="fs-landing-title"><small>ESCOLHA COMO COMEÇAR</small><h2>PLANOS <em>DISPONÍVEIS</em></h2></div>
+    <div class="fs-landing-plans" id="publicPlans">
+      <article class="fs-landing-plan"><div style="font-size:26px;color:#ffb000">♧</div><h3>SPARTAN COLABORADOR</h3><p>Funcionários do colégio</p><div class="price" data-plan="school_staff">R$ 59,90 <small>/ mês</small></div><a href="/cadastro/index.html?plan=school_staff">FAZER CADASTRO →</a></article>
+      <article class="fs-landing-plan"><div style="font-size:26px;color:#ffb000">♙</div><h3>SPARTAN ESSENCIAL</h3><p>Público geral</p><div class="price" data-plan="external">R$ 79,99 <small>/ mês</small></div><a href="/cadastro/index.html?plan=external">FAZER CADASTRO →</a></article>
+      <article class="fs-landing-plan"><div style="font-size:26px;color:#ffb000">▣</div><h3>AULA EXPERIMENTAL</h3><p>Agende sua primeira aula sem compromisso</p><div class="price">GRÁTIS</div><a href="https://wa.me/5531987374386?text=Ol%C3%A1%21%20Quero%20agendar%20uma%20aula%20experimental." target="_blank" rel="noopener">AGENDAR AULA →</a></article>
+    </div>
+  </section>
+
+  <section class="fs-home-about">
+    <div><h2>A SUA EVOLUÇÃO COMEÇA AQUI</h2><p>A Funcional Spartan nasceu para transformar movimento em saúde, força e qualidade de vida. Aqui você encontra orientação, acompanhamento e um ambiente de respeito para evoluir no seu ritmo.</p><p>Faça seu cadastro, aguarde a análise da equipe e acompanhe sua jornada pela Área do Aluno.</p><div class="fs-landing-actions"><a class="primary" href="/cadastro/index.html">COMEÇAR AGORA</a></div></div>
+    <div class="fs-about-mark"><img src="/assets/file_00000000e6ec820ebe3595590444cd78.png" alt="Símbolo Funcional Spartan"></div>
+  </section>
+
+  <section class="fs-landing-section">
+    <div class="fs-landing-title"><small>MAIS QUE UMA AULA</small><h2>POR QUE ESCOLHER A <em>SPARTAN?</em></h2></div>
+    <div class="fs-home-features">
+      <article class="fs-home-feature"><b>ACOMPANHAMENTO</b><p>Orientação e atenção à evolução de cada aluno.</p></article>
+      <article class="fs-home-feature"><b>TREINO COM PROPÓSITO</b><p>Atividades planejadas para objetivos reais.</p></article>
+      <article class="fs-home-feature"><b>AMBIENTE ACOLHEDOR</b><p>Respeito, incentivo e comunidade sem julgamentos.</p></article>
+      <article class="fs-home-feature"><b>EVOLUÇÃO CONTÍNUA</b><p>Consistência, disciplina e qualidade de vida.</p></article>
+    </div>
+  </section>
+  <section class="fs-home-banner"><h2>SUA PRÓXIMA CONQUISTA COMEÇA COM O PRIMEIRO PASSO.</h2></section>
 </main>
 
-<section class="sp-poster-bottom-art" aria-hidden="true">
-<svg viewBox="0 0 864 250" preserveAspectRatio="xMidYMid slice">
- <defs>
-  <linearGradient id="spWave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4a00"/><stop offset=".48" stop-color="#ff9b00"/><stop offset="1" stop-color="#ff4a00"/></linearGradient>
-  <radialGradient id="spHelmet"><stop offset="0" stop-color="#40200f"/><stop offset=".72" stop-color="#1b0d07"/><stop offset="1" stop-color="#090605"/></radialGradient>
-  <filter id="spGlow"><feGaussianBlur stdDeviation="8"/></filter>
- </defs>
- <path d="M-40 110 Q130 160 280 220 Q150 202 0 250Z" fill="url(#spWave)" opacity=".85"/>
- <path d="M-30 135 Q130 180 280 225" fill="none" stroke="#ff9b19" stroke-width="13" opacity=".65" filter="url(#spGlow)"/>
- <path d="M904 110 Q734 160 584 220 Q714 202 864 250Z" fill="url(#spWave)" opacity=".85"/>
- <path d="M894 135 Q734 180 584 225" fill="none" stroke="#ff9b19" stroke-width="13" opacity=".65" filter="url(#spGlow)"/>
- <g transform="translate(432 122)" fill="url(#spHelmet)" stroke="#4b2510" stroke-width="2">
-  <path d="M-106 10 Q-108 -82 0 -104 Q108 -82 106 10 L83 83 L42 112 L0 126 L-42 112 L-83 83Z"/>
-  <path d="M-90 -4 L-45 8 L-25 38 L-42 83 L-78 56Z" fill="#080605" stroke="none"/>
-  <path d="M90 -4 L45 8 L25 38 L42 83 L78 56Z" fill="#080605" stroke="none"/>
-  <path d="M-28 -58 L0 -82 L28 -58 L18 18 L0 48 L-18 18Z" fill="#090605" stroke="none"/>
-  <path d="M-17 34 L0 58 L17 34 L32 94 L0 115 L-32 94Z" fill="#080605" stroke="none"/>
-  <path d="M-106 8 L-134 36 L-100 50 M106 8 L134 36 L100 50" fill="none" stroke="#321708" stroke-width="13"/>
- </g>
-</svg>
-</section>
-<a class="sp-admin-float" href="/admin/index.html" aria-label="Acesso do administrador" title="Acesso do administrador"><img src="/assets/spartan-admin-mascot.webp" alt=""></a>
-
-<footer class="sp-footer">
-  <div class="wrap sp-footer-inner">
-    <a class="brand sp-brand" href="#inicio"><img class="brand-image" src="/assets/file_00000000e6ec820ebe3595590444cd78.png" alt="" loading="lazy" decoding="async"><span>FUNCIONAL <b>SPARTAN</b></span></a>
-    <span>© <span id="year"></span> Funcional Spartan. Todos os direitos reservados.</span>
-    <a href="https://wa.me/5531987374386" target="_blank" rel="noopener">Contato ↗</a>
-  </div>
-</footer>
-
-
-
+<section class="sp-poster-bottom-art" aria-hidden="true"></section>
+<a class="fs-home-float-admin" href="/admin/index.html" aria-label="Acesso administrativo" title="Acesso administrativo"><img src="/assets/spartan-admin-mascot.webp" alt=""></a>
+<footer class="sp-footer"><div class="wrap sp-footer-inner">
+  <a class="brand sp-brand" href="#inicio"><img class="brand-image" src="/assets/file_00000000e6ec820ebe3595590444cd78.png" alt=""><span>FUNCIONAL <b>SPARTAN</b></span></a>
+  <span>© <span id="year"></span> Funcional Spartan. Todos os direitos reservados.</span>
+  <a href="https://wa.me/5531987374386" target="_blank" rel="noopener">Contato ↗</a>
+</div></footer>
 <script src="/app.js?v=spartan-mobile-3col-v62"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -126,4 +168,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 </script>
 <script src="/back-button.js"></script>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body></html>
