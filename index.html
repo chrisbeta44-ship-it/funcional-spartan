@@ -173,23 +173,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 
-<script>
-(() => {
-  const toggle = document.getElementById('menuToggle');
-  const menu = document.getElementById('mobileMenu');
-  const backdrop = document.getElementById('menuBackdrop');
-  const close = document.getElementById('menuClose');
-  if (!toggle || !menu || !backdrop) return;
-  const setOpen = open => {
-    menu.classList.toggle('open', open);
-    backdrop.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('menu-open', open);
-  };
-  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  close?.addEventListener('click', () => setOpen(false));
-  backdrop.addEventListener('click', () => setOpen(false));
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-})();
-</script>
 </body></html>
