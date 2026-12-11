@@ -54,7 +54,15 @@ http.createServer((request, response) => {
       'X-Content-Type-Options': 'nosniff',
       'Cache-Control': 'no-store'
     });
-    response.end(request.method === 'HEAD' ? undefined : data);
+    let body = data;
+    const localProfilePath = path.join(root, 'data', 'seed-profile.js');
+    if (filePath === path.join(root, 'admin', 'index.html') && fs.existsSync(localProfilePath)) {
+      body = data.toString('utf8').replace(
+        '<script src="../data/seed-profile.public.js"></script>',
+        '<script src="../data/seed-profile.public.js"></script><script src="../data/seed-profile.js"></script>'
+      );
+    }
+    response.end(request.method === 'HEAD' ? undefined : body);
   });
 }).listen(port, '127.0.0.1', () => {
   process.stdout.write(`Spartan Gym local: http://127.0.0.1:${port}/\n`);

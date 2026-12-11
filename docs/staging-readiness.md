@@ -6,7 +6,7 @@
 - A rota local `/funcional/` encaminha para o site publicado atual do Funcional; ela não copia nem modifica o repositório Funcional.
 - O projeto do Funcional no GitHub foi auditado na branch `main` e em `codex/landing-page-phase-1`. A branch visual substitui a home, mas ainda é o produto Funcional e não contém o painel Spartan Gym.
 - O Spartan Gym não possuía metadados Git. Foi inicializado um repositório local em `codex/spartan-system-master`; não há remoto nem push.
-- `data/seed-profile.js` contém dados pessoais do proprietário e está ignorado pelo Git. Não incluir esse arquivo em preview público.
+- `data/seed-profile.js` contém dados pessoais do proprietário e está ignorado pelo Git. O servidor local o injeta apenas em `/admin/`; o preview carrega `data/seed-profile.public.js`, que não inclui aluno ou conta pré-preenchidos.
 - O pacote visual fornecido foi aplicado ao hero. A imagem do hero é conceitual; fotos reais da estrutura ainda não foram fornecidas.
 - A proposta contém os quatro preços usados na seção comercial. Eles estão marcados como referências não confirmadas; não vêm do banco nem de `pricing_rules` do Funcional.
 - O WhatsApp, endereço, mapa e Instagram seguem desativados porque não foram confirmados nesta etapa.

@@ -5,7 +5,7 @@ const id=()=>`sg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(v)||0);
 const dateBR=v=>v?new Intl.DateTimeFormat('pt-BR').format(new Date(`${v}T12:00:00`)):'—';
-const seed=()=>({members:[{...window.SPARTAN_SEED_PROFILE}],leads:[],opportunities:[],tasks:[],transactions:[],classes:[],workouts:[],exercises:[...(window.SPARTAN_EXERCISES_SEED||[])],services:[],inventory:[],accessEvents:[],assessments:[],activity:[],settings:{}});
+const seed=()=>({members:window.SPARTAN_SEED_PROFILE&&typeof window.SPARTAN_SEED_PROFILE==='object'?[{...window.SPARTAN_SEED_PROFILE}]:[],leads:[],opportunities:[],tasks:[],transactions:[],classes:[],workouts:[],exercises:[...(window.SPARTAN_EXERCISES_SEED||[])],services:[],inventory:[],accessEvents:[],assessments:[],activity:[],settings:{}});
 const dataRepository=Object.freeze({load:()=>SpartanStorage.local.readJSON(KEY,null),save:value=>SpartanStorage.local.writeJSON(KEY,value)});
 function load(){try{const d=dataRepository.load();if(d&&Array.isArray(d.members))return{...seed(),...d,exercises:Array.isArray(d.exercises)?d.exercises:[...(window.SPARTAN_EXERCISES_SEED||[])],services:d.services||[],inventory:d.inventory||[],inventoryMoves:d.inventoryMoves||[],assessments:d.assessments||[],opportunities:d.opportunities||[],tasks:d.tasks||[]}}catch{}return seed()}
 let db=load(),page=decodeURIComponent(location.hash.slice(1))||'Início',searchTerm='',statusFilter='',agendaView='Lista',agendaInstructor='';

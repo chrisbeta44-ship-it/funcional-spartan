@@ -14,7 +14,7 @@ Com Node.js instalado, execute `node --check app.js` e `node --test tests/core.t
 
 O primeiro acesso carrega um cadastro de teste baseado no perfil do proprietário que foi solicitado para validar o protótipo. Ele pode ser editado, e as mudanças atualizam a tabela, resumo do dashboard e gráficos locais. O perfil permanece neste computador/navegador. Para descartar as alterações e começar de novo, use **Configurações → Restaurar dados de teste**.
 
-A cópia contém dados pessoais (incluindo documento, contato e endereço). Mantenha o pacote local e remova `data/seed-profile.js` antes de publicar ou compartilhar o projeto. Não inclui fotografia, digitais nem template biométrico.
+A cópia local contém dados pessoais de teste do proprietário em `data/seed-profile.js`. Esse arquivo é ignorado pelo Git. O preview usa `data/seed-profile.public.js`, sem aluno ou conta pré-preenchidos; o servidor `node scripts/serve.js` injeta o perfil pessoal somente ao servir `/admin/` localmente. Não adicione nem publique o arquivo local. Não inclui fotografia, digitais nem template biométrico.
 
 ## Funcionalidades locais
 
