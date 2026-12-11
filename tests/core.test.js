@@ -126,6 +126,7 @@ test('published route aliases are explicit and internal files are blocked', () =
   assert.match(admin, /class="nav-item public-site-link" href="\/"/);
   assert.match(app, /location\.protocol==='file:'\?'http:\/\/127\.0\.0\.1:8765\/'/);
   assert.match(app, /location\.hostname\.endsWith\('\.funcional-spartan\.pages\.dev'\)/);
+  assert.match(app, /loginMode==='supabase'&&supabaseAuthProvider/);
 });
 
 test('Supabase repository maps each unit and issues reads only', async () => {
@@ -167,4 +168,5 @@ test('the original 225-exercise library and local storage key remain available',
   assert.match(app, /spartanGymLocal_v2/);
   assert.match(app, /spartanGymLocalUsers_v1/);
 });
+
 
