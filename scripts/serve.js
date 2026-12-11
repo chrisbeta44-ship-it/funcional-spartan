@@ -56,14 +56,13 @@ http.createServer((request, response) => {
     });
     let body = data;
     const localProfilePath = path.join(root, 'data', 'seed-profile.js');
-    if (filePath === path.join(root, 'admin', 'index.html') && fs.existsSync(localProfilePath)) {
-      body = data.toString('utf8').replace(
-        '<script src="../data/seed-profile.public.js"></script>',
-        '<script src="../data/seed-profile.public.js"></script><script src="../data/seed-profile.js"></script>'
-      );
+    if (filePath === path.join(root, 'admin', 'index.html')) {
+      const localDevScripts = `<script src="../data/seed-profile.public.js"></script><script>window.SPARTAN_LOCAL_DEV=true;</script>${fs.existsSync(localProfilePath) ? '<script src="../data/seed-profile.js"></script>' : ''}`;
+      body = data.toString('utf8').replace('<script src="../data/seed-profile.public.js"></script>', localDevScripts);
     }
     response.end(request.method === 'HEAD' ? undefined : body);
   });
 }).listen(port, '127.0.0.1', () => {
   process.stdout.write(`Spartan Gym local: http://127.0.0.1:${port}/\n`);
 });
+
