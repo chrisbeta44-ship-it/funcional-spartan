@@ -81,6 +81,7 @@ O arquivo `_redirects` define os aliases e bloqueia o acesso web a documentos in
 
 Sirva a pasta do projeto por HTTP (não abra com duplo clique, pois as rotas usam caminhos absolutos): na pasta `outputs/spartan-gym`, execute `node scripts/serve.js`. Acesse `http://127.0.0.1:8765/` e `http://127.0.0.1:8765/admin/`. Para trocar a porta, defina a variável `PORT` antes de iniciar. O servidor é local e não publica o projeto na internet.
 
-Os quatro valores exibidos na página pública são somente os valores de referência do pacote visual enviado; a Academia ainda precisa confirmá-los antes de qualquer publicação oficial. WhatsApp, endereço, mapa e Instagram permanecem desativados até a confirmação dos dados oficiais. Para configurar o contato, edite `data/public-site.js`. A galeria aguarda fotos reais autorizadas da academia; a imagem do hero é conceitual e não representa a estrutura real.
+Os preços foram removidos da página pública até a Academia confirmar planos e condições. WhatsApp, endereço, mapa e Instagram permanecem desativados até a confirmação dos dados oficiais. Para configurar o contato, edite `data/public-site.js`. A galeria aguarda fotos reais autorizadas da academia; a imagem do hero é conceitual e não representa a estrutura real.
+
 
 

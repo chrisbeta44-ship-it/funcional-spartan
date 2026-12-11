@@ -104,6 +104,8 @@ test('public landing and access routes remain separate from the admin panel', ()
   assert.match(landing, /href="\/admin\/"/);
   assert.match(landing, /href="\/funcional\/"/);
   assert.match(landing, /href="\/aluno\/"/);
+  assert.doesNotMatch(landing, /R\$\s*(?:119,90|109,90|99,90|89,90)/);
+  assert.match(landing, /preços e condições comerciais serão publicados quando forem confirmados/i);
   assert.match(admin, /id="authGate"/);
   assert.match(admin, /id="pageContent"/);
   assert.match(admin, /class="nav-item public-site-link" href="\/"/);
@@ -168,6 +170,7 @@ test('the original 225-exercise library and local storage key remain available',
   assert.match(app, /spartanGymLocal_v2/);
   assert.match(app, /spartanGymLocalUsers_v1/);
 });
+
 
 
 
