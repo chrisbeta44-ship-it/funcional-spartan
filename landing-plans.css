@@ -1,0 +1,70 @@
+.plans-layout {
+  grid-template-columns: minmax(230px, .78fr) minmax(0, 1.22fr);
+  gap: clamp(20px, 3vw, 38px);
+}
+
+.plan-reference-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.reference-plan {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 1.8vw, 20px);
+  border: 1px solid #ffffff24;
+  background: #0d0c0de0;
+}
+
+.reference-plan .eyebrow {
+  min-height: 28px;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.reference-plan h3 {
+  margin: 4px 0 8px;
+  font: 700 clamp(20px, 2vw, 27px)/1 'Barlow Condensed', Impact, sans-serif;
+  text-transform: uppercase;
+}
+
+.reference-plan strong {
+  color: var(--orange-light);
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.2;
+}
+
+.reference-plan small {
+  min-height: 30px;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.reference-plan a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff18;
+  color: #eee;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.reference-plan a span { color: var(--orange-light); }
+
+@media (max-width: 640px) {
+  .plans-layout { grid-template-columns: 1fr; gap: 22px; }
+  .plan-reference-grid { gap: 8px; }
+  .reference-plan { padding: 14px 12px; }
+}
+
+@media (max-width: 360px) {
+  .plan-reference-grid { grid-template-columns: 1fr; }
+}

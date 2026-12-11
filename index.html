@@ -1,129 +1,115 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="Funcional Spartan: aulas funcionais, orientação, saúde e qualidade de vida.">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Funcional Spartan">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/assets/file_00000000e6ec820ebe3595590444cd78.png">
-<title>Funcional Spartan | Saúde, força e qualidade de vida</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="/spartan-theme.css?v=spartan-mobile-3col-v63" as="style">
-<link rel="stylesheet" href="/styles.css?v=spartan-mobile-3col-v62"><link rel="stylesheet" href="/spartan-theme.css?v=spartan-mobile-3col-v62">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Academia Spartan — musculação e Funcional Spartan.">
+  <title>Academia Spartan | Treine do seu jeito</title>
+  <link rel="icon" href="/assets/logo-spartan.png" type="image/png">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/landing-plans.css">
 </head>
-<body class="sp-home">
-<header class="top sp-top" id="top">
-  <div class="wrap sp-top-inner">
-    <a class="brand sp-brand" href="#inicio" aria-label="Funcional Spartan - início">
-      <img class="brand-image" src="/assets/file_00000000e6ec820ebe3595590444cd78.png" alt="Logo Funcional Spartan">
-      <span>FUNCIONAL <b>SPARTAN</b></span>
-    </a>
-    <nav class="sp-guide" aria-label="Navegação principal">
-      <a class="active" href="#inicio"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg></span>Início</a>
-      <a href="#planos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="18" r="1.4" fill="currentColor" stroke="none"/><path d="M10 6h10M10 12h10M10 18h10"/></svg></span>Planos</a>
-      <a href="#horarios"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M7 2v5M17 2v5M3 9h18"/><path d="M9 14c1.8 2 4.2 2 6 0M10 17h4"/></svg></span>Horários</a>
-      <a href="/aluno/index.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22c.5-5 3-8 8-8s7.5 3 8 8"/></svg></span>Aluno</a>
-    </nav>
-    <button class="menu-toggle sp-menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  </div>
-</header>
-<div class="menu-backdrop" id="menuBackdrop"></div>
-<nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
-  <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">×</button>
-  <a href="#inicio">Início</a>
-  <a href="#planos">Planos disponíveis</a>
-  <a href="#horarios">Próxima aula</a>
-  <a href="/cadastro/index.html" class="menu-cta">Fazer cadastro</a>
-  <a href="/aluno/index.html" class="menu-student">Área do aluno</a>
-  <a href="https://wa.me/5531987374386?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Funcional%20Spartan." target="_blank" rel="noopener">Falar pelo WhatsApp</a>
-</nav>
-
-<main class="sp-poster-home">
-<section class="sp-hero sp-poster-hero" id="inicio">
-  <div class="sp-poster-stage">
-    <img class="sp-poster-characters" src="/assets/spartan-team.webp?v=3" alt="Christian, Kryslei e alunas da equipe Funcional Spartan" fetchpriority="high" decoding="async">
-    <div class="sp-poster-copy">
-      <h1>VEM PARA A<br><em>FUNCIONAL SPARTAN</em></h1>
-      <p>SAÚDE <i>•</i> FORÇA <i>•</i> DISPOSIÇÃO <i>•</i> QUALIDADE DE VIDA</p>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Academia Spartan — início">
+        <img src="/assets/logo-spartan.png" alt="Logo da Academia Spartan">
+        <span><b>ACADEMIA</b><strong>SPARTAN</strong></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Navegação principal">
+        <a href="#modalidades">Modalidades</a>
+        <a href="#planos">Planos</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+        <a class="nav-student" href="/aluno/">Área do aluno</a>
+        <a class="nav-admin" href="/admin/">Acesso administrativo <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
-  </div>
-  <div class="sp-poster-actions">
-    <a class="sp-poster-button primary" href="/cadastro/index.html"><span class="sp-poster-person"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="13" r="8"/><path d="M4 41c1-10 6-15 15-15s14 5 15 15M38 14v16M30 22h16"/></svg></span><span>FAZER CADASTRO</span><b>➜</b></a>
-    <a class="sp-poster-button secondary" href="/aluno/index.html"><span class="sp-poster-person"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="13" r="8"/><path d="M7 42c1-11 7-16 17-16s16 5 17 16"/></svg></span><span>ÁREA DO ALUNO</span><b>➜</b></a>
-  </div>
-</section>
-<section class="sp-poster-info" id="horarios">
-  <div class="sp-poster-schedule"><span class="sp-poster-calendar"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="4"/><path d="M14 4v10M34 4v10M5 19h38M14 27h5M25 27h5M14 35h5M25 35h5"/></svg></span><div><h2>PRÓXIMA AULA</h2><div id="publicSchedule" class="sp-schedule-list"><div class="schedule-loading">Quarta-feira, às 18h<br><small>Colégio Sagrado Coração de Jesus</small></div></div></div></div>
-  <a class="sp-poster-whatsapp" href="https://chat.whatsapp.com/GPhE4jGfnSQEG7r2KlPQwy?s=cl&p=a&iam=2" target="_blank" rel="noopener"><span class="sp-poster-whatsapp-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4a19 19 0 0 0-16 29L5 43l11-3A19 19 0 1 0 24 4Z"/><path d="M17 15c1-2 3-1 4 1l2 4-2 3c2 4 5 6 8 7l3-3 4 2c2 1 2 3 0 5-2 2-5 2-8 1-8-3-14-9-16-16-1-2 1-4 3-4Z"/></svg></span><strong>ENTRAR NO<br>GRUPO DO<br>WHATSAPP</strong><b>➜</b></a>
-</section>
-<section class="sp-poster-plans" id="planos">
-  <div class="sp-poster-section-title"><span></span><h2>PLANOS DISPONÍVEIS</h2><span></span></div>
-  <div class="sp-plan-grid" id="publicPlans">
-    <article class="sp-plan-card plan-card"><div class="sp-plan-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="15" r="7"/><circle cx="33" cy="15" r="7"/><path d="M3 40c0-8 4-13 12-13s12 5 12 13M21 40c0-8 4-13 12-13s12 5 12 13"/></svg></div><h3>SPARTAN<br>COLABORADOR</h3><p>Funcionários do colégio</p><div class="price">R$ 59,90 <small>/mês</small></div><a href="/cadastro/index.html" class="sp-plan-link">FAZER CADASTRO →</a></article>
-    <article class="sp-plan-card plan-card"><div class="sp-plan-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="13" r="8"/><path d="M7 42c1-11 7-16 17-16s16 5 17 16"/></svg></div><h3>SPARTAN<br>ESSENCIAL</h3><p>Público geral</p><div class="price">R$ 79,99 <small>/mês</small></div><a href="/cadastro/index.html" class="sp-plan-link">FAZER CADASTRO →</a></article>
-    <article class="sp-plan-card sp-trial-card"><div class="sp-plan-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="4"/><path d="M14 4v10M34 4v10M5 19h38M15 29l6 6 13-13"/></svg></div><h3>AULA<br>EXPERIMENTAL</h3><p>Faça sua primeira aula sem compromisso!</p><div class="sp-trial-price">GRÁTIS</div><a href="https://wa.me/5531987374386?text=Ol%C3%A1!%20Quero%20agendar%20minha%20primeira%20aula%20experimental%20gratuita." target="_blank" rel="noopener" class="sp-plan-link">AGENDAR AULA →</a></article>
-  </div>
-</section>
+  </header>
 
-</main>
+  <main id="conteudo">
+    <section class="hero section-wrap" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> ACADEMIA SPARTAN</span>
+        <h1 id="heroTitle">Treine do seu jeito.<br><em>Evolua no seu ritmo.</em></h1>
+        <p class="hero-lede">Musculação e Funcional Spartan em uma experiência feita para você escolher como quer se movimentar.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#planos">Conheça os planos <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="#modalidades">Explore as modalidades</a>
+        </div>
+        <div class="hero-note"><span class="note-mark">S</span><span><b>Academia Spartan</b><small>Uma academia. Duas modalidades.</small></span></div>
+      </div>
+      <div class="hero-art" aria-label="Imagem de apoio da Academia Spartan">
+        <div class="art-ring art-ring-one"></div><div class="art-ring art-ring-two"></div>
+        <div class="art-glow"></div>
+        <img src="/assets/academia-spartan-hero.jpg" alt="Duas pessoas treinando em uma academia" fetchpriority="high">
+        <span class="art-caption">IMAGEM CONCEITUAL · ACADEMIA SPARTAN</span>
+      </div>
+      <a class="scroll-cue" href="#modalidades"><span></span> DESCUBRA A SPARTAN</a>
+    </section>
 
-<section class="sp-poster-bottom-art" aria-hidden="true">
-<svg viewBox="0 0 864 250" preserveAspectRatio="xMidYMid slice">
- <defs>
-  <linearGradient id="spWave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4a00"/><stop offset=".48" stop-color="#ff9b00"/><stop offset="1" stop-color="#ff4a00"/></linearGradient>
-  <radialGradient id="spHelmet"><stop offset="0" stop-color="#40200f"/><stop offset=".72" stop-color="#1b0d07"/><stop offset="1" stop-color="#090605"/></radialGradient>
-  <filter id="spGlow"><feGaussianBlur stdDeviation="8"/></filter>
- </defs>
- <path d="M-40 110 Q130 160 280 220 Q150 202 0 250Z" fill="url(#spWave)" opacity=".85"/>
- <path d="M-30 135 Q130 180 280 225" fill="none" stroke="#ff9b19" stroke-width="13" opacity=".65" filter="url(#spGlow)"/>
- <path d="M904 110 Q734 160 584 220 Q714 202 864 250Z" fill="url(#spWave)" opacity=".85"/>
- <path d="M894 135 Q734 180 584 225" fill="none" stroke="#ff9b19" stroke-width="13" opacity=".65" filter="url(#spGlow)"/>
- <g transform="translate(432 122)" fill="url(#spHelmet)" stroke="#4b2510" stroke-width="2">
-  <path d="M-106 10 Q-108 -82 0 -104 Q108 -82 106 10 L83 83 L42 112 L0 126 L-42 112 L-83 83Z"/>
-  <path d="M-90 -4 L-45 8 L-25 38 L-42 83 L-78 56Z" fill="#080605" stroke="none"/>
-  <path d="M90 -4 L45 8 L25 38 L42 83 L78 56Z" fill="#080605" stroke="none"/>
-  <path d="M-28 -58 L0 -82 L28 -58 L18 18 L0 48 L-18 18Z" fill="#090605" stroke="none"/>
-  <path d="M-17 34 L0 58 L17 34 L32 94 L0 115 L-32 94Z" fill="#080605" stroke="none"/>
-  <path d="M-106 8 L-134 36 L-100 50 M106 8 L134 36 L100 50" fill="none" stroke="#321708" stroke-width="13"/>
- </g>
-</svg>
-</section>
-<a class="sp-admin-float" href="/admin/index.html" aria-label="Acesso do administrador" title="Acesso do administrador"><img src="/assets/spartan-admin-mascot.webp" alt=""></a>
+    <section class="intro section-wrap" aria-labelledby="introTitle">
+      <div class="section-index">01 / A SPARTAN</div>
+      <div class="intro-copy"><h2 id="introTitle">O seu próximo passo<br><em>começa aqui.</em></h2><p>A Academia Spartan reúne musculação e Funcional Spartan sob a mesma marca. Conheça as opções, escolha a modalidade que faz sentido para você e consulte a equipe sobre matrícula e condições.</p></div>
+      <div class="intro-stamp"><span>SPARTAN</span><b>GYM</b><i>EST. —</i></div>
+    </section>
 
-<footer class="sp-footer">
-  <div class="wrap sp-footer-inner">
-    <a class="brand sp-brand" href="#inicio"><img class="brand-image" src="/assets/file_00000000e6ec820ebe3595590444cd78.png" alt="" loading="lazy" decoding="async"><span>FUNCIONAL <b>SPARTAN</b></span></a>
-    <span>© <span id="year"></span> Funcional Spartan. Todos os direitos reservados.</span>
-    <a href="https://wa.me/5531987374386" target="_blank" rel="noopener">Contato ↗</a>
-  </div>
-</footer>
+    <section class="modalities section-wrap" id="modalidades" aria-labelledby="modalitiesTitle">
+      <div class="section-heading"><div><div class="section-index">02 / MODALIDADES</div><h2 id="modalitiesTitle">Encontre seu <em>ritmo.</em></h2></div><p>Duas formas de treinar dentro do Spartan System.</p></div>
+      <div class="modality-grid">
+        <article class="modality-card modality-gym">
+          <div class="card-topline"><span>01</span><span class="card-symbol" aria-hidden="true">✳</span></div>
+          <div class="modality-visual visual-weights" aria-hidden="true"><span class="weight weight-left"></span><span class="weight-bar"></span><span class="weight weight-right"></span><i></i></div>
+          <div class="modality-copy"><span class="eyebrow">ACADEMIA SPARTAN</span><h3>Musculação</h3><p>Um espaço para construir sua rotina de treino. Consulte a equipe sobre estrutura, horários e opções disponíveis.</p><a class="text-link" href="#planos">Ver informações de matrícula <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="modality-card modality-functional">
+          <div class="card-topline"><span>02</span><span class="card-symbol" aria-hidden="true">◈</span></div>
+          <div class="modality-visual visual-functional" aria-hidden="true"><span class="motion-line line-one"></span><span class="motion-line line-two"></span><span class="motion-line line-three"></span><span class="motion-orb"></span></div>
+          <div class="modality-copy"><span class="eyebrow">SEGUNDA MODALIDADE</span><h3>Funcional Spartan</h3><p>A unidade Funcional continua com seu site, cadastro e Área do Aluno atuais enquanto a integração é planejada.</p><a class="text-link" href="/funcional/">Conhecer o Funcional Spartan <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
+    </section>
 
+    <section class="plans section-wrap" id="planos" aria-labelledby="plansTitle">
+      <div class="plans-panel">
+        <div class="section-index">03 / PLANOS E MATRÍCULA</div>
+        <div class="plans-layout"><div><h2 id="plansTitle">Encontre a opção<br>que combina com <em>você.</em></h2><p>Estes valores vieram da proposta visual enviada e servem como referência para revisar esta página. A Academia ainda precisa confirmar preços, duração e condições antes de qualquer publicação oficial.</p></div>
+          <div class="plan-reference-grid" id="publicPlans" aria-label="Valores de referência da proposta, sujeitos à confirmação">
+            <article class="reference-plan"><span class="eyebrow">REFERÊNCIA DA PROPOSTA</span><h3>Mensal</h3><strong>R$ 119,90</strong><small>por mês</small><a href="#contato">Consultar condições <span aria-hidden="true">↗</span></a></article>
+            <article class="reference-plan"><span class="eyebrow">REFERÊNCIA DA PROPOSTA</span><h3>Trimestral</h3><strong>3× R$ 109,90</strong><small>R$ 329,70 no total</small><a href="#contato">Consultar condições <span aria-hidden="true">↗</span></a></article>
+            <article class="reference-plan"><span class="eyebrow">REFERÊNCIA DA PROPOSTA</span><h3>Semestral</h3><strong>6× R$ 99,90</strong><small>R$ 599,40 no total</small><a href="#contato">Consultar condições <span aria-hidden="true">↗</span></a></article>
+            <article class="reference-plan"><span class="eyebrow">REFERÊNCIA DA PROPOSTA</span><h3>Anual</h3><strong>12× R$ 89,90</strong><small>R$ 1.078,80 no total</small><a href="#contato">Consultar condições <span aria-hidden="true">↗</span></a></article>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="differences section-wrap" aria-labelledby="differencesTitle">
+      <div class="section-index">04 / POR QUE SPARTAN</div>
+      <div class="differences-layout"><h2 id="differencesTitle">Seu treino.<br><em>Sua escolha.</em></h2><div class="difference-list">
+        <article><span>01</span><div><h3>Modalidades no mesmo sistema</h3><p>Musculação e Funcional Spartan aparecem como opções da Academia Spartan.</p></div><b aria-hidden="true">↗</b></article>
+        <article><span>02</span><div><h3>Informação clara</h3><p>Planos e condições comerciais serão publicados depois de confirmados pela equipe.</p></div><b aria-hidden="true">↗</b></article>
+        <article><span>03</span><div><h3>Seus acessos atuais preservados</h3><p>O site e a Área do Aluno do Funcional permanecem nos endereços atuais durante a integração.</p></div><b aria-hidden="true">↗</b></article>
+      </div></div>
+    </section>
 
-<script src="/app.js?v=spartan-mobile-3col-v62"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(async()=>{const client=window.supabase.createClient('https://jdbpfrmjbwhtxrtcxjur.supabase.co','sb_publishable_49p9HbBO99ZQPh28tN3d0g_pmXPIWH0');
-const liveChannel=client.channel('funcional-spartan-site-live')
-.on('postgres_changes',{event:'*',schema:'public',table:'funcional_site_settings'},()=>location.reload())
-.on('postgres_changes',{event:'*',schema:'public',table:'classes'},()=>location.reload())
-.on('postgres_changes',{event:'*',schema:'public',table:'pricing_rules'},()=>location.reload())
-.on('postgres_changes',{event:'*',schema:'public',table:'funcional_announcements'},()=>location.reload())
-.subscribe();const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));try{const {data,error}=await client.from('funcional_site_settings').select('settings').eq('id',1).maybeSingle();if(!error&&data?.settings){const s=data.settings;}}catch(e){console.warn('Configuração visual indisponível',e);}
-try{const {data,error}=await client.from('classes').select('id,class_date,starts_at,ends_at,location,status').gte('class_date',new Date().toISOString().slice(0,10)).eq('status','scheduled').order('class_date').order('starts_at').limit(1);const box=document.getElementById('publicSchedule');if(error)throw error;if(!data?.length){box.innerHTML='<div class="schedule-empty">Nenhuma aula futura publicada no momento. <a href="https://wa.me/5531987374386" target="_blank" rel="noopener">Consulte a equipe pelo WhatsApp ↗</a></div>';}else{box.innerHTML=data.map(c=>{const d=new Date(c.class_date+'T12:00:00');const day=d.toLocaleDateString('pt-BR',{weekday:'long'});return '<article class="schedule-card"><span class="sp-calendar-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M15 5v10M33 5v10M6 19h36M15 27h5M27 27h5M15 34h5M27 34h5"/></svg></span><div class="schedule-detail"><strong>'+day.charAt(0).toUpperCase()+day.slice(1)+', às '+safe(String(c.starts_at).slice(0,5))+(c.ends_at?' — '+safe(String(c.ends_at).slice(0,5)):'')+'</strong><span>'+safe(c.location||'Local a confirmar')+'</span></div></article>';}).join('');}}catch(e){console.warn('Agenda indisponível',e);document.getElementById('publicSchedule').innerHTML='<div class="schedule-empty">Consulte os próximos horários diretamente com a equipe. <a href="https://wa.me/5531987374386" target="_blank" rel="noopener">Falar pelo WhatsApp ↗</a></div>';}
-try{const {data,error}=await client.from('pricing_rules').select('enrollment_type,monthly_amount_cents,active').eq('active',true);if(error)throw error;const plans={};(data||[]).forEach(p=>plans[p.enrollment_type]=Number(p.monthly_amount_cents));const format=v=>(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const cards=document.querySelectorAll('.plan-card');if(plans.school_staff){cards[0].querySelector('.price').innerHTML=format(plans.school_staff)+' <small>/ mês</small>';cards[0].dataset.plan='Spartan Colaborador';}if(plans.external){cards[1].querySelector('.price').innerHTML=format(plans.external)+' <small>/ mês</small>';cards[1].dataset.plan='Spartan Essencial';}const select=document.getElementById('registrationPlan');if(select){select.innerHTML='<option value="">Selecione seu plano</option>'+(plans.school_staff?'<option value="Spartan Colaborador - '+format(plans.school_staff)+'">Spartan Colaborador - '+format(plans.school_staff)+'/mês</option>':'')+(plans.external?'<option value="Spartan Essencial - '+format(plans.external)+'">Spartan Essencial - '+format(plans.external)+'/mês</option>':'')+'<option value="Quero fazer aula experimental">Quero fazer aula experimental</option>';}}catch(e){console.warn('Planos usando valores de referência do site',e);}
-})();
+    <section class="gallery section-wrap" id="galeria" aria-labelledby="galleryTitle">
+      <div class="section-heading"><div><div class="section-index">05 / GALERIA</div><h2 id="galleryTitle">Conheça a <em>Spartan.</em></h2></div><p>As imagens reais da estrutura serão incluídas quando forem disponibilizadas.</p></div>
+      <div class="gallery-stage"><div class="gallery-logo"><img src="/assets/logo-spartan.png" alt="Identidade visual da Academia Spartan"></div><div class="gallery-message"><span class="eyebrow">GALERIA DA ACADEMIA</span><h3>Fotos reais<br>em breve.</h3><p>Somente a logo oficial está disponível neste projeto. A galeria está pronta para receber fotos autorizadas da musculação e da estrutura.</p><span class="gallery-count">IMAGENS DA ACADEMIA · AGUARDANDO ENVIO</span></div></div>
+    </section>
 
-</script>
-<script>
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', {scope:'/'}).catch(error=>console.warn('Service worker:',error)));
-}
-</script>
-<script src="/back-button.js"></script>
-</body></html>
+    <section class="contact section-wrap" id="contato" aria-labelledby="contactTitle">
+      <div class="contact-orbit" aria-hidden="true"></div>
+      <div class="contact-content"><div class="section-index">06 / CONTATO E LOCALIZAÇÃO</div><h2 id="contactTitle">Vamos conversar<br>sobre o seu <em>treino?</em></h2><p>Os valores acima são referências da proposta, não uma oferta confirmada. WhatsApp, endereço, mapa e Instagram serão ativados assim que a Academia validar os dados oficiais.</p><div class="contact-actions"><a class="button button-primary" id="whatsappLink" href="#contato" aria-disabled="true">WhatsApp a confirmar <span aria-hidden="true">↗</span></a><a class="button button-quiet" id="mapsLink" href="#contato" aria-disabled="true">Localização a confirmar</a></div><a class="social-link" id="instagramLink" href="#contato" hidden>Instagram Spartan ↗</a></div>
+      <div class="contact-brand"><img src="/assets/logo-spartan.png" alt="Academia Spartan"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="/" aria-label="Academia Spartan — início"><img src="/assets/logo-spartan.png" alt=""><span><b>ACADEMIA</b><strong>SPARTAN</strong></span></a><p>Musculação <i>·</i> Funcional Spartan</p><a href="/admin/">Acesso administrativo ↗</a><small>© <span id="currentYear"></span> Academia Spartan</small></div></footer>
+  <script src="/data/public-site.js"></script>
+  <script src="/landing.js"></script>
+</body>
+</html>
