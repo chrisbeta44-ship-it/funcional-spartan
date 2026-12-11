@@ -1,0 +1,21 @@
+/admin/gym /admin/ 302
+/admin/gym/ /admin/ 302
+/admin/gym/* /admin/ 302
+/admin/funcional https://funcional-spartan.pages.dev/admin/ 302
+/admin/funcional/ https://funcional-spartan.pages.dev/admin/ 302
+/admin/funcional/* https://funcional-spartan.pages.dev/admin/ 302
+/cadastro https://funcional-spartan.pages.dev/cadastro/ 302
+/cadastro/ https://funcional-spartan.pages.dev/cadastro/ 302
+/cadastro/* https://funcional-spartan.pages.dev/cadastro/ 302
+/docs /404.html 404
+/docs/* /404.html 404
+/tests /404.html 404
+/tests/* /404.html 404
+/scripts /404.html 404
+/scripts/* /404.html 404
+/README.md /404.html 404
+/.gitignore /404.html 404
+/.env /404.html 404
+/.env.* /404.html 404
+/data/seed-profile.js /404.html 404
+

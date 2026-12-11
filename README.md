@@ -75,9 +75,12 @@ O dossiê descreve uma Tupã CP2/Proveu, com controlador local separado do paine
 
 ## Página pública e rotas locais
 
-A página pública da Academia Spartan fica em `/`. O painel administrativo existente continua em `/admin/`; o item **Ver site público** na lateral do painel retorna à landing. A marca no painel continua levando ao dashboard e à navegação interna do administrador. `/aluno/` é uma página provisória do futuro acesso de alunos da Academia e `/funcional/` encaminha aos acessos publicados do Funcional Spartan. Nenhuma dessas rotas altera o repositório Funcional ou dados do backend.
+A página pública da Academia Spartan fica em `/`. O painel administrativo Gym fica em `/admin/`; `/admin/gym/` redireciona para esse mesmo painel. O link **Ver site oficial** sempre abre a raiz do servidor/site e nunca aponta para uma pasta. `/admin/funcional/` e `/cadastro/` levam aos fluxos já publicados do Funcional Spartan, em outro domínio e com a autenticação própria dele. `/aluno/` continua sendo uma página de entrada provisória com o acesso atual do Funcional; o portal de aluno da Academia ainda depende de backend seguro. `/funcional/` apresenta a modalidade e os acessos existentes. As rotas internas são mantidas no mesmo domínio do preview sempre que pertencem ao Spartan Gym.
+
+O arquivo `_redirects` define os aliases e bloqueia o acesso web a documentos internos, scripts de desenvolvimento, testes, README, arquivos `.env` e ao perfil privado local. `404.html` substitui o fallback incorreto para a home em caminhos desconhecidos. O preview de Cloudflare Pages não inicializa Supabase porque o projeto configurado é o banco real; login remoto e dados ficam desabilitados até haver autorização e ambiente seguro de teste.
 
 Sirva a pasta do projeto por HTTP (não abra com duplo clique, pois as rotas usam caminhos absolutos): na pasta `outputs/spartan-gym`, execute `node scripts/serve.js`. Acesse `http://127.0.0.1:8765/` e `http://127.0.0.1:8765/admin/`. Para trocar a porta, defina a variável `PORT` antes de iniciar. O servidor é local e não publica o projeto na internet.
 
 Os quatro valores exibidos na página pública são somente os valores de referência do pacote visual enviado; a Academia ainda precisa confirmá-los antes de qualquer publicação oficial. WhatsApp, endereço, mapa e Instagram permanecem desativados até a confirmação dos dados oficiais. Para configurar o contato, edite `data/public-site.js`. A galeria aguarda fotos reais autorizadas da academia; a imagem do hero é conceitual e não representa a estrutura real.
+
 

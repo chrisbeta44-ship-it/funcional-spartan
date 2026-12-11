@@ -106,10 +106,26 @@ test('public landing and access routes remain separate from the admin panel', ()
   assert.match(landing, /href="\/aluno\/"/);
   assert.match(admin, /id="authGate"/);
   assert.match(admin, /id="pageContent"/);
-  assert.match(admin, /class="nav-item public-site-link" href="\.\.\/"/);
+  assert.match(admin, /class="nav-item public-site-link" href="\/"/);
   assert.match(admin, /src="\.\.\/app\.js"/);
   assert.match(admin, /href="\.\.\/styles\.css"/);
   assert.equal(fs.existsSync(path.join(root, 'data', 'public-site.js')), true);
+});
+
+test('published route aliases are explicit and internal files are blocked', () => {
+  const root = path.resolve(__dirname, '..');
+  const redirects = fs.readFileSync(path.join(root, '_redirects'), 'utf8');
+  const admin = fs.readFileSync(path.join(root, 'admin/index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  assert.match(redirects, /^\/admin\/gym\/ \/admin\/ 302$/m);
+  assert.match(redirects, /^\/admin\/funcional\/ https:\/\/funcional-spartan\.pages\.dev\/admin\/ 302$/m);
+  assert.match(redirects, /^\/cadastro\/ https:\/\/funcional-spartan\.pages\.dev\/cadastro\/ 302$/m);
+  assert.match(redirects, /^\/docs\/\* \/404\.html 404$/m);
+  assert.match(redirects, /^\/data\/seed-profile\.js \/404\.html 404$/m);
+  assert.ok(fs.existsSync(path.join(root, '404.html')));
+  assert.match(admin, /class="nav-item public-site-link" href="\/"/);
+  assert.match(app, /location\.protocol==='file:'\?'http:\/\/127\.0\.0\.1:8765\/'/);
+  assert.match(app, /location\.hostname\.endsWith\('\.funcional-spartan\.pages\.dev'\)/);
 });
 
 test('Supabase repository maps each unit and issues reads only', async () => {
@@ -151,3 +167,4 @@ test('the original 225-exercise library and local storage key remain available',
   assert.match(app, /spartanGymLocal_v2/);
   assert.match(app, /spartanGymLocalUsers_v1/);
 });
+

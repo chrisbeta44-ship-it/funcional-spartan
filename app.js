@@ -305,7 +305,8 @@ document.addEventListener('click',e=>{const ct=e.target.closest('[data-comm-tab]
 const USERS_KEY='spartanGymLocalUsers_v1',SESSION_KEY='spartanGymAdminSession';
 const localAuthProvider=SpartanAuthProviders.createLocalAuthProvider({storage:SpartanStorage.local,session:SpartanStorage.session,usersKey:USERS_KEY,sessionKey:SESSION_KEY});
 let supabaseClient=null,supabaseAuthProvider=null,supabaseRepository=null,loginMode='supabase';
-try{if(window.SPARTAN_BACKEND_CONFIG?.projectName==='funcional-spartan'){supabaseClient=SpartanSupabaseClient.createClient();if(supabaseClient){supabaseAuthProvider=SpartanAuthProviders.createSupabaseAuthProvider(supabaseClient);supabaseRepository=SpartanSupabaseRepository.createSupabaseReadRepository(supabaseClient)}}}catch(error){remoteDataError=error.message||'Configuração Supabase indisponível.'}
+const isPagesPreview=location.hostname.endsWith('.funcional-spartan.pages.dev'),isFileOrigin=location.protocol==='file:';
+try{if(isPagesPreview||isFileOrigin){remoteDataError=isPagesPreview?'Login e dados reais do Supabase estão desativados neste preview. É preciso autorizar um ambiente seguro de teste antes de habilitar operações remotas.':'Abra o Spartan Gym pelo servidor local para autenticar; o acesso direto a arquivos não usa Supabase.'}else if(window.SPARTAN_BACKEND_CONFIG?.projectName==='funcional-spartan'){supabaseClient=SpartanSupabaseClient.createClient();if(supabaseClient){supabaseAuthProvider=SpartanAuthProviders.createSupabaseAuthProvider(supabaseClient);supabaseRepository=SpartanSupabaseRepository.createSupabaseReadRepository(supabaseClient)}}}catch(error){remoteDataError=error.message||'Configuração Supabase indisponível.'}
 let users=loadUsers();
 function loadUsers(){return localAuthProvider.listLocalUsers()}
 function saveUsers(){if(localAuthProvider.saveLocalUsers(users))return true;toast('Não foi possível salvar as contas neste navegador.',true);return false}
@@ -330,7 +331,9 @@ async function initAuth(){
 function updateUserBadge(user){const b=$('.user-pill b'),small=$('.user-pill small'),avatar=$('.user-pill .avatar'),name=user.name||user.user_metadata?.full_name||user.email||'Administrador';if(b)b.textContent=name;if(small)small.textContent=user.role||'Conta Supabase';if(avatar)avatar.textContent=ini(name)}
 async function lockSession(){if(remoteDataMode)await supabaseAuthProvider?.signOut();else localAuthProvider.signOut();remoteDataMode=false;remoteUser=null;activeUnitId='spartan-gym';db=load();$('#authPassword').value='';syncBackendChrome();await initAuth()}
 
+const publicSiteLink=$('.public-site-link');if(publicSiteLink)publicSiteLink.href=location.protocol==='file:'?'http://127.0.0.1:8765/':new URL('/',location.href).href;
 $('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('mobile-open');$('#modalClose').onclick=$('#cancelModal').onclick=()=>{$('#overlay').hidden=true};$('#overlay').onclick=e=>{if(e.target.id==='overlay')$('#overlay').hidden=true};$('#editorForm').onsubmit=saveEditor;$('#remoteUnitPicker')?.addEventListener('change',e=>selectRemoteUnit(e.target.value));document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#overlay').hidden=true;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')$('#globalSearch').focus()});$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){searchTerm=e.target.value;go('Alunos')}});window.addEventListener('hashchange',()=>{const p=decodeURIComponent(location.hash.slice(1));if(p&&p!==page){page=p;render()}});syncBackendChrome();initAuth();
+
 
 
 

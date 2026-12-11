@@ -21,6 +21,13 @@ const contentTypes = {
   '.woff': 'font/woff',
   '.woff2': 'font/woff2'
 };
+const redirectPath = path.join(root, '_redirects');
+const redirectRules = fs.existsSync(redirectPath)
+  ? fs.readFileSync(redirectPath, 'utf8').split(/\r?\n/).map(line => line.trim()).filter(line => line && !line.startsWith('#')).map(line => {
+      const [source, destination, status] = line.split(/\s+/);
+      return { source, destination, status: Number(status) || 302 };
+    })
+  : [];
 
 http.createServer((request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -29,10 +36,27 @@ http.createServer((request, response) => {
   }
 
   let pathname;
+  let requestUrl;
   try {
-    pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    requestUrl = new URL(request.url, `http://${request.headers.host || `127.0.0.1:${port}`}`);
+    pathname = decodeURIComponent(requestUrl.pathname);
   } catch {
     response.writeHead(400).end('Bad request');
+    return;
+  }
+
+  const redirect = redirectRules.find(rule => rule.source === pathname || (rule.source.endsWith('/*') && pathname.startsWith(rule.source.slice(0, -1))));
+  if (redirect) {
+    if (redirect.status === 404 && redirect.destination === '/404.html') {
+      fs.readFile(path.join(root, '404.html'), (notFoundError, notFoundBody) => {
+        response.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' });
+        response.end(request.method === 'HEAD' ? undefined : notFoundError ? 'Not found' : notFoundBody);
+      });
+      return;
+    }
+    const location = new URL(redirect.destination, requestUrl);
+    if (requestUrl.search) location.search = requestUrl.search;
+    response.writeHead(redirect.status, { Location: location.href, 'Cache-Control': 'no-store' }).end();
     return;
   }
 
@@ -46,7 +70,14 @@ http.createServer((request, response) => {
 
   fs.readFile(filePath, (error, data) => {
     if (error) {
-      response.writeHead(error.code === 'ENOENT' ? 404 : 500).end(error.code === 'ENOENT' ? 'Not found' : 'Server error');
+      if (error.code === 'ENOENT') {
+        fs.readFile(path.join(root, '404.html'), (notFoundError, notFoundBody) => {
+          response.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' });
+          response.end(request.method === 'HEAD' ? undefined : notFoundError ? 'Not found' : notFoundBody);
+        });
+        return;
+      }
+      response.writeHead(500).end('Server error');
       return;
     }
     response.writeHead(200, {
@@ -65,4 +96,5 @@ http.createServer((request, response) => {
 }).listen(port, '127.0.0.1', () => {
   process.stdout.write(`Spartan Gym local: http://127.0.0.1:${port}/\n`);
 });
+
 
