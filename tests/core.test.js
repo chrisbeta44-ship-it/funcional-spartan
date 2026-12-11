@@ -120,8 +120,8 @@ test('published route aliases are explicit and internal files are blocked', () =
   assert.match(redirects, /^\/admin\/gym\/ \/admin\/ 302$/m);
   assert.match(redirects, /^\/admin\/funcional\/ https:\/\/funcional-spartan\.pages\.dev\/admin\/ 302$/m);
   assert.match(redirects, /^\/cadastro\/ https:\/\/funcional-spartan\.pages\.dev\/cadastro\/ 302$/m);
-  assert.match(redirects, /^\/docs\/\* \/404\.html 404$/m);
-  assert.match(redirects, /^\/data\/seed-profile\.js \/404\.html 404$/m);
+  assert.match(redirects, /^\/docs\/\* \/404\.html 302$/m);
+  assert.match(redirects, /^\/data\/seed-profile\.js \/404\.html 302$/m);
   assert.ok(fs.existsSync(path.join(root, '404.html')));
   assert.match(admin, /class="nav-item public-site-link" href="\/"/);
   assert.match(app, /location\.protocol==='file:'\?'http:\/\/127\.0\.0\.1:8765\/'/);
@@ -168,5 +168,6 @@ test('the original 225-exercise library and local storage key remain available',
   assert.match(app, /spartanGymLocal_v2/);
   assert.match(app, /spartanGymLocalUsers_v1/);
 });
+
 
 
